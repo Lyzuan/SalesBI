@@ -1,0 +1,295 @@
+{
+  "entities": {
+    "Profile": {
+      "title": "Profile",
+      "description": "Authenticated user profile and workspace preferences (PII restricted to owner).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "companyName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "defaultStoreId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "name", "email", "companyName", "defaultStoreId", "createdAt", "updatedAt"]
+    },
+    "Store": {
+      "title": "Store",
+      "description": "Commercial store unit owned by the user (supports future multi-store expansion).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "code", "city", "isActive", "createdAt", "updatedAt"]
+    },
+    "DailySale": {
+      "title": "DailySale",
+      "description": "Daily aggregated commercial sales record keyed deterministically by storeId_YYYY-MM-DD.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "saleDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "budgetsCreated": {
+          "type": "number"
+        },
+        "budgetsConverted": {
+          "type": "number"
+        },
+        "budgetSalesAmount": {
+          "type": "number"
+        },
+        "storePlusQuantity": {
+          "type": "number"
+        },
+        "storePlusAmount": {
+          "type": "number"
+        },
+        "physicalSalesQuantity": {
+          "type": "number"
+        },
+        "physicalSalesAmount": {
+          "type": "number"
+        },
+        "observations": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "storeId",
+        "saleDate",
+        "budgetsCreated",
+        "budgetsConverted",
+        "budgetSalesAmount",
+        "storePlusQuantity",
+        "storePlusAmount",
+        "physicalSalesQuantity",
+        "physicalSalesAmount",
+        "observations",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonthlyGoal": {
+      "title": "MonthlyGoal",
+      "description": "Monthly commercial targets keyed deterministically by storeId_YYYY-MM.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "referenceMonth": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        "revenueGoal": {
+          "type": "number"
+        },
+        "budgetSalesGoal": {
+          "type": "number"
+        },
+        "storePlusGoal": {
+          "type": "number"
+        },
+        "physicalSalesGoal": {
+          "type": "number"
+        },
+        "budgetsGoal": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "storeId",
+        "referenceMonth",
+        "revenueGoal",
+        "budgetSalesGoal",
+        "storePlusGoal",
+        "physicalSalesGoal",
+        "budgetsGoal",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AccessGrant": {
+      "title": "AccessGrant",
+      "description": "Authorized email grant controlling RBAC role (admin, lojista, viewer) and accessible store IDs.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "lojista", "viewer"]
+        },
+        "allStores": {
+          "type": "boolean"
+        },
+        "storeIds": {
+          "type": "array"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "invitedBy": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "email",
+        "name",
+        "role",
+        "allStores",
+        "storeIds",
+        "isActive",
+        "invitedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/profiles/{userId}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "Private user profile and preferences, readable and writable only by the owner."
+    },
+    "/access_grants/{emailKey}": {
+      "schema": { "$ref": "#/entities/AccessGrant" },
+      "description": "Authorized email list defining admin, lojista, and viewer access rights and store scope."
+    },
+    "/stores/{storeId}": {
+      "schema": { "$ref": "#/entities/Store" },
+      "description": "Store units managed by admins and shared with authorized collaborators."
+    },
+    "/daily_sales/{saleId}": {
+      "schema": { "$ref": "#/entities/DailySale" },
+      "description": "Daily sales entries with deterministic ID storeId_YYYY-MM-DD preventing duplicates."
+    },
+    "/monthly_goals/{goalId}": {
+      "schema": { "$ref": "#/entities/MonthlyGoal" },
+      "description": "Monthly goals with deterministic ID storeId_YYYY-MM preventing duplicates."
+    }
+  }
+}

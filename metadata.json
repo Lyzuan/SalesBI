@@ -1,0 +1,6 @@
+{
+  "name": "Sales BI — Gestão Comercial",
+  "description": "Sistema corporativo de gestão comercial, lançamento diário de vendas, análise de BI, metas e exportação gerencial em Excel, CSV e PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

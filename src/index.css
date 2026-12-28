@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  /* Core palette: 60% soft off-white canvas, 30% pure white & slate hairlines, 10% petrol blue */
+  --color-canvas: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  --color-ink: #0f172a;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748b;
+
+  /* Petrol Blue (primary corporate brand accent) */
+  --color-petrol-50: #eef5f8;
+  --color-petrol-100: #d5e6ed;
+  --color-petrol-200: #adcdd9;
+  --color-petrol-500: #1b627b;
+  --color-petrol-600: #134e63;
+  --color-petrol-700: #0f3d4f;
+  --color-petrol-800: #0c2f3d;
+  --color-petrol-900: #09232e;
+
+  /* Semantic financial colors */
+  --color-positive: #15803d;
+  --color-positive-bg: #f0fdf4;
+  --color-positive-border: #bbf7d0;
+
+  --color-negative: #b91c1c;
+  --color-negative-bg: #fef2f2;
+  --color-negative-border: #fecaca;
+
+  --color-warning: #b45309;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
+
+  /* Chart series (harmonious corporate palette) */
+  --chart-budgets: #0f3d4f;
+  --chart-store-plus: #2a7f9e;
+  --chart-physical: #64748b;
+  --chart-conversion: #15803d;
+  --chart-goal: #b45309;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Spacing */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --sidebar-width: 248px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars for tables and sidebar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Smooth focus rings for WCAG AA accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-petrol-500);
+  outline-offset: 2px;
+}
+
+/* Print optimization for executive summary */
+@media print {
+  aside, header, .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
